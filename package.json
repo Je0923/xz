@@ -1,0 +1,16 @@
+{
+  "name": "texas-holdempoker",
+  "version": "1.0.0",
+  "description": "Texas Hold'em Poker Offline Version",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -c-1",
+    "start": "npx http-server -p 8080 -c-1"
+  },
+  "keywords": ["poker", "game", "texas-holdem"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

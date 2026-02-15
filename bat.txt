@@ -1,0 +1,1 @@
+server.bat 启动服务器并自动打开浏览器 server.bat stop 停止服务器 server.bat status 检查服务器状态 server.bat open 在浏览器中打开游戏

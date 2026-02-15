@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Texas Hold'em Poker - Play offline poker against AI opponents">
+    <meta name="theme-color" content="#0F0F23">
+    <title>Texas Hold'em Poker</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body>
+    <div class="game-container" role="application" aria-label="Texas Hold'em Poker Game">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">👑</div>
+                <span class="logo-text" data-i18n="logo.text">Texas Hold'em</span>
+            </div>
+            <div class="header-info">
+                <div class="info-badge chips">
+                    <span class="icon">💰</span>
+                    <span id="player-chips">10,000</span>
+                </div>
+                <div class="info-badge level">
+                    <span class="icon">🏆</span>
+                    <span>Level 1</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-game-area">
+            <div class="game-info">
+                <div class="game-stat blinds">
+                    <span class="game-stat-label" data-i18n="game.blinds">Blinds:</span>
+                    <span class="game-stat-value" id="blinds-value">25 / 50</span>
+                </div>
+                <div class="game-stat">
+                    <span class="game-stat-label" data-i18n="game.phase">Phase:</span>
+                    <span class="game-stat-value game-phase" data-i18n="phase.waiting">Waiting</span>
+                </div>
+                <div class="game-stat">
+                    <span class="game-stat-label" data-i18n="game.hand">Hand:</span>
+                    <span class="game-stat-value" id="hand-number">1</span>
+                </div>
+            </div>
+
+            <div class="poker-table" role="region" aria-label="Poker Table">
+                <div class="player-slot bottom-center" role="group" aria-label="You"></div>
+                <div class="player-slot left" role="group" aria-label="Player 2"></div>
+                <div class="player-slot top-left" role="group" aria-label="Player 3"></div>
+                <div class="player-slot top-center" role="group" aria-label="Player 4"></div>
+                <div class="player-slot top-right" role="group" aria-label="Player 5"></div>
+                <div class="player-slot right" role="group" aria-label="Player 6"></div>
+
+                <div class="table-center">
+                    <div class="community-cards" aria-live="polite" aria-label="Community Cards"></div>
+                    <div class="pot-display" aria-live="polite">
+                        <span class="pot-label" data-i18n="pot.label">Total Pot</span>
+                        <span class="pot-amount" aria-label="Pot amount">0</span>
+                    </div>
+                </div>
+
+                <div class="winner-highlight" role="alert" aria-live="assertive">
+                    <span class="winner-text">🎉 You Win!</span>
+                    <span class="winner-hand">Royal Flush</span>
+                    <span class="winner-amount">+0</span>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <button class="panel-btn" aria-label="Settings" id="btn-settings"><span
+                        aria-hidden="true">⚙️</span></button>
+                <button class="panel-btn" aria-label="Pause" id="btn-pause"><span aria-hidden="true">⏸️</span></button>
+                <button class="panel-btn" aria-label="Sound" id="btn-sound"><span aria-hidden="true">🔊</span></button>
+                <button class="panel-btn" aria-label="Chat" id="btn-chat"><span aria-hidden="true">💬</span></button>
+                <button class="panel-btn" aria-label="Fullscreen" id="btn-fullscreen"><span
+                        aria-hidden="true">⛶</span></button>
+                <button class="panel-btn" aria-label="Help" id="btn-help"><span aria-hidden="true">❓</span></button>
+            </div>
+
+            <div class="chat-panel collapsed" role="region" aria-label="Chat">
+                <div class="chat-header" id="chat-header-toggle">
+                    <span data-i18n="chat.title">💬 聊天</span>
+                    <span class="chat-toggle-icon">▶</span>
+                </div>
+                <div class="chat-body">
+                    <div class="chat-messages" role="log" aria-live="polite"></div>
+                    <div class="chat-input-area">
+                        <label for="chat-input" class="sr-only">Chat message</label>
+                        <input type="text" id="chat-input" class="chat-input" placeholder="输入消息..."
+                            data-i18n-placeholder="chat.placeholder" aria-label="Chat message input">
+                        <div class="quick-chat">
+                            <button class="quick-chat-btn" data-i18n="chat.hi" aria-label="Say Hi">👋 你好</button>
+                            <button class="quick-chat-btn" data-i18n="chat.nh" aria-label="Say Nice Hand">👏 好牌</button>
+                            <button class="quick-chat-btn" data-i18n="chat.gl" aria-label="Say Good Luck">💪 加油</button>
+                            <button class="quick-chat-btn" data-i18n="chat.gg" aria-label="Say Good Game">🎉 GG</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="bottom-panel">
+            <div class="action-buttons" role="group" aria-label="Game actions">
+                <button class="btn btn-fold" disabled aria-disabled="true">
+                    <span aria-hidden="true">🚫</span>
+                    <span data-i18n="action.fold">弃牌</span>
+                </button>
+                <button class="btn btn-check" disabled aria-disabled="true">
+                    <span aria-hidden="true">✓</span>
+                    <span data-i18n="action.check">过牌</span>
+                </button>
+                <button class="btn btn-call" disabled aria-disabled="true">
+                    <span aria-hidden="true">📞</span>
+                    <span>Call 0</span>
+                </button>
+                <button class="btn btn-raise" disabled aria-disabled="true">
+                    <span aria-hidden="true">⬆️</span>
+                    <span data-i18n="action.raise">加注</span>
+                </button>
+                <button class="btn btn-allin" disabled aria-disabled="true">
+                    <span aria-hidden="true">🔥</span>
+                    <span>All-In</span>
+                </button>
+            </div>
+
+            <div class="raise-slider">
+                <div class="slider-container">
+                    <label for="raise-slider-input" class="sr-only">Raise amount</label>
+                    <input type="range" id="raise-slider-input" class="slider" min="0" max="10000" value="100"
+                        aria-label="Raise amount slider">
+                    <span class="slider-value" aria-live="polite">100</span>
+                </div>
+                <div class="quick-amounts" role="group" aria-label="Quick bet amounts">
+                    <button class="quick-btn" aria-label="Bet half pot">1/2 Pot</button>
+                    <button class="quick-btn" aria-label="Bet three quarters pot">3/4 Pot</button>
+                    <button class="quick-btn" aria-label="Bet pot size">Pot</button>
+                    <button class="quick-btn" aria-label="Bet twice pot size">2x Pot</button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Settings Modal -->
+        <div class="settings-modal-overlay" id="settings-modal" style="display: none;">
+            <div class="settings-modal">
+                <div class="settings-header">
+                    <span data-i18n="settings.title">⚙️ 设置</span>
+                    <button class="settings-close-btn" id="settings-close-btn">✕</button>
+                </div>
+                <div class="settings-body">
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.language">语言</span>
+                        <div class="settings-control">
+                            <button class="lang-btn" data-lang="zh" id="lang-zh">中文</button>
+                            <button class="lang-btn" data-lang="en" id="lang-en">English</button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.sound">游戏音效</span>
+                        <div class="settings-control">
+                            <button class="toggle-btn" id="settings-sound-toggle">
+                                <span class="toggle-label-on" data-i18n="settings.on">开</span>
+                                <span class="toggle-label-off" data-i18n="settings.off">关</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.volume">音量</span>
+                        <div class="settings-control">
+                            <input type="range" class="settings-slider" id="settings-volume" min="0" max="100"
+                                value="70">
+                            <span class="settings-volume-val" id="settings-volume-val">70%</span>
+                        </div>
+                    </div>
+                    <div class="settings-item">
+                        <span class="settings-label" data-i18n="settings.win_wait">赢牌等待(秒)</span>
+                        <div class="settings-control">
+                            <input type="range" class="settings-slider" id="settings-win-wait" min="1" max="15"
+                                value="8">
+                            <span class="settings-volume-val" id="settings-win-wait-val">8s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config/game.config.js"></script>
+    <script src="js/utils/constants.js"></script>
+    <script src="js/utils/helpers.js"></script>
+    <script src="js/utils/i18n.js"></script>
+    <script src="js/utils/StorageManager.js"></script>
+    <script src="js/utils/SoundManager.js"></script>
+    <script src="js/models/Card.js"></script>
+    <script src="js/models/Deck.js"></script>
+    <script src="js/models/Hand.js"></script>
+    <script src="js/models/Player.js"></script>
+    <script src="js/models/Pot.js"></script>
+    <script src="js/core/HandEvaluator.js"></script>
+    <script src="js/core/BettingSystem.js"></script>
+    <script src="js/core/RoundManager.js"></script>
+    <script src="js/core/GameEngine.js"></script>
+    <script src="js/ai/AIStrategy.js"></script>
+    <script src="js/ai/AIPlayer.js"></script>
+    <script src="js/ui/MessageDisplay.js"></script>
+    <script src="js/ui/CardRenderer.js"></script>
+    <script src="js/ui/PlayerPanel.js"></script>
+    <script src="js/ui/TableRenderer.js"></script>
+    <script src="js/ui/InteractionManager.js"></script>
+    <script src="js/ui/UIManager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
